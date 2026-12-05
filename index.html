@@ -10,11 +10,11 @@
 <meta property="og:description" content="Motion transfer plus shoulder balloon haptics for a detachable robotic arm. IEEE-RAS Humanoids 2026.">
 <link rel="canonical" href="https://guillaumegourmelen.github.io/messpa/">
 <meta property="og:url" content="https://guillaumegourmelen.github.io/messpa/">
-<meta property="og:image" content="https://guillaumegourmelen.github.io/messpa/static/figures/teaser.jpg">
-<meta property="og:image:width" content="1005">
-<meta property="og:image:height" content="1082">
-<meta name="twitter:image" content="https://guillaumegourmelen.github.io/messpa/static/figures/teaser.jpg">
-<meta property="og:image:alt" content="Operator wearing the MESSPa shoulder pad with a VIVE tracker, next to the detached robotic arm">
+<meta property="og:image" content="https://guillaumegourmelen.github.io/messpa/static/figures/graphical-abstract.jpg">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="800">
+<meta name="twitter:image" content="https://guillaumegourmelen.github.io/messpa/static/figures/graphical-abstract.jpg">
+<meta property="og:image:alt" content="MESSPa graphical abstract: detaching a worn robot arm costs time; MESSPa (VIVE tracker and four shoulder balloons) cuts the detachment cost from 2.1 s to 0.6 s per target and raises the sense of agency">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MESSPa: Multi-modal Embodiment Stimulation Shoulder Pad">
 <meta name="twitter:description" content="Motion transfer plus shoulder balloon haptics for a detachable robotic arm. IEEE-RAS Humanoids 2026.">
@@ -127,6 +127,26 @@ pre{margin:0;background:var(--surface);border:1px solid var(--line);border-radiu
 footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--steel);font-size:.92rem}
 @media (max-width:480px){th,td{padding:.55rem .6rem}.toc a{padding:.85rem .5rem;font-size:.9rem}section.feature{padding:1.25rem}.toc a b{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.explorer{margin-top:1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1rem .75rem}
+.ctrls{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;margin-bottom:.5rem}
+.seg{display:inline-flex;border:1.5px solid var(--cobalt);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:.92rem;font-weight:600;padding:.4rem .85rem;border:0;background:transparent;color:var(--cobalt);cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--cobalt)}
+.seg button[aria-checked="true"]{background:var(--cobalt);color:var(--cobalt-ink)}
+.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+.chartbox{position:relative}
+#exsvg{display:block;width:100%;height:auto;font-family:inherit}
+#exsvg text{fill:var(--ink)}
+#exsvg .ax{stroke:var(--steel);stroke-width:1}
+#exsvg .grid{stroke:var(--line);stroke-width:1}
+#exsvg .muted{fill:var(--steel)}
+#exsvg .p{fill:none;stroke-width:2;opacity:.45;cursor:pointer}
+#exsvg .p.on{opacity:1;stroke-width:4}
+#exsvg .hit{fill:none;stroke:transparent;stroke-width:14;cursor:pointer}
+#exsvg .mean{fill:none;stroke-width:5}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);font-size:.85rem;line-height:1.35;padding:.35rem .55rem;border-radius:6px;white-space:nowrap;transform:translate(-50%,-115%)}
+.exread{font-size:.9rem;color:var(--steel);margin:.4rem 0 0;min-height:1.3em}
 </style>
 </head>
 <body>
@@ -362,6 +382,49 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--steel);f
   </div>
   </section>
 
+
+  <section class="sub" id="explore">
+  <h3>Explore the data per participant</h3>
+  <div class="prose"><p>Each line is one participant, before and after detaching the arm. Choose a measure and a task, then hover or tap a line to read its values.</p></div>
+  <div class="explorer" id="explorer">
+    <div class="ctrls" role="group" aria-label="Chart options">
+      <div class="seg" role="radiogroup" aria-label="Measure">
+        <button type="button" role="radio" aria-checked="true" data-m="time">Time per target</button><button type="button" role="radio" aria-checked="false" data-m="err">Error distance</button>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="Task">
+        <button type="button" role="radio" aria-checked="true" data-t="single">Single task</button><button type="button" role="radio" aria-checked="false" data-t="dual">Dual task</button>
+      </div>
+    </div>
+    <div class="chartbox"><svg id="exsvg" viewBox="0 0 760 400" role="img" aria-labelledby="extitle"><title id="extitle">Per-participant change after detaching the arm</title></svg><div class="tip" id="extip" hidden></div></div>
+    <p class="exread" id="exread" aria-live="polite"></p>
+    <noscript><p>The interactive chart needs JavaScript; the same data are shown in the charts above.</p></noscript>
+  </div>
+  <script type="application/json" id="exdata">{"time_single":{"kb":[[4.7,3.2,5.7,6.4,7.3,5.9,3.9,4.3,3.3,2.9,3.3,2.7],[5.2,6.5,7.5,6.8,9.6,8.1,5.6,5.5,5.6,5.8,5.8,6.6]],"ms":[[3.4,1.8,2.8,3.3,2.4,2.7,2.0,2.7,2.3,1.7,2.5,2.1,2.1],[4.0,2.8,3.0,3.6,3.6,2.9,2.5,2.7,2.8,2.0,3.2,4.3,2.7]],"p":[0.0001,0.0052,0.0]},"time_dual":{"kb":[[4.4,3.2,4.4,5.9,9.4,5.6,4.0,2.4,3.2,3.1,4.1,3.1],[4.4,6.2,6.2,7.1,8.7,8.4,5.4,5.7,5.7,5.4,5.0,5.7]],"ms":[[3.1,2.0,2.6,3.6,2.9,2.5,2.0,2.7,2.3,1.7,3.2,2.0,2.5],[4.2,2.6,3.2,4.0,3.2,2.7,2.6,2.9,2.9,1.8,2.2,2.5,2.5]],"p":[0.0133,0.0824,0.0001]},"err_single":{"kb":[[3.1,3.7,2.4,3.6,2.1,2.2,5.1,3.2,4.3,4.3,3.7,4.0],[3.7,4.1,2.9,3.4,3.1,3.8,5.3,4.5,5.1,4.9,4.3,4.2]],"ms":[[2.9,4.3,3.4,2.9,3.7,3.9,5.1,3.6,3.2,4.3,3.4,4.6,3.8],[4.5,4.5,5.4,4.0,5.3,4.9,4.9,4.0,4.5,7.1,5.7,5.7,5.1]],"p":[0.003,0.0004,0.0229]},"err_dual":{"kb":[[2.6,4.1,3.0,3.0,2.0,2.5,5.5,3.9,4.6,4.7,4.1,3.6],[3.6,5.1,4.1,3.4,2.6,4.2,5.0,3.8,4.7,5.2,5.2,4.4]],"ms":[[3.1,3.9,3.7,2.8,4.2,4.0,4.8,3.6,3.9,5.7,6.2,5.0,3.5],[4.6,4.4,5.2,4.0,5.1,6.5,5.7,4.0,5.3,6.8,3.2,5.7,5.3]],"p":[0.0256,0.0694,0.1402]}}</script>
+  </section>
+
+  <section class="sub" id="cost">
+  <h3>Is the detachment cost really smaller?</h3>
+  <div class="prose">
+    <p>The planned comparisons test each group separately. A more direct question is whether detaching costs MESSPa less than the keyboard. For each participant we took the extra time per target after detaching (detached minus before detaching) and compared these costs between the groups.</p>
+  </div>
+  <section class="tablewrap" tabindex="0" aria-label="Detachment cost table">
+    <table>
+      <caption>Mean detachment cost per group and difference between groups [95% confidence interval]. Relative cost: geometric mean of detached / before detaching.</caption>
+      <thead><tr><th scope="col">Measure</th><th scope="col">Keyboard (<i>N</i>&nbsp;=&nbsp;12)</th><th scope="col">MESSPa (<i>N</i>&nbsp;=&nbsp;13)</th><th scope="col">Difference in cost</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Single task, seconds</th><td class="n">+2.08&nbsp;s</td><td class="n">+0.64&nbsp;s</td><td class="n">1.44&nbsp;s [0.72, 2.17], Welch <i>t</i>(16.8)&nbsp;=&nbsp;4.23, <i>p</i>&nbsp;&lt;&nbsp;0.001</td></tr>
+        <tr><th scope="row">Dual task, seconds</th><td class="n">+1.76&nbsp;s</td><td class="n">+0.32&nbsp;s</td><td class="n">1.44&nbsp;s [0.62, 2.25], Welch <i>t</i>(14.1)&nbsp;=&nbsp;3.75, <i>p</i>&nbsp;=&nbsp;0.002</td></tr>
+        <tr><th scope="row">Single task, relative</th><td class="n">+52%</td><td class="n">+26%</td><td class="n">log ratio: Welch <i>t</i>(20.3)&nbsp;=&nbsp;2.02, <i>p</i>&nbsp;=&nbsp;0.057 (n.s.)</td></tr>
+        <tr><th scope="row">Dual task, relative</th><td class="n">+47%</td><td class="n">+12%</td><td class="n">log ratio: Welch <i>t</i>(18.2)&nbsp;=&nbsp;2.83, <i>p</i>&nbsp;=&nbsp;0.011</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <div class="prose after">
+    <p>In seconds, detaching costs MESSPa about 1.4&nbsp;s less per target in both tasks. As a ratio the difference is weaker, and not significant in the single task, because the groups already differ before detaching: 4.5 vs. 2.4&nbsp;s per target (single) and 4.4 vs. 2.5&nbsp;s (dual), with the arm on the shoulder (keyboard) or next to it (MESSPa).</p>
+    <p class="note"><strong>Post hoc.</strong> This analysis is not in the paper; its <i>p</i>-values are not adjusted for multiple comparisons.</p>
+  </div>
+  </section>
+
   <section class="sub" id="embodiment">
   <h3>Sense of agency and ownership</h3>
   <div class="prose"><p>In the detached condition, agency improved significantly with MESSPa (<i>t</i>&nbsp;=&nbsp;2.582, <i>df</i>&nbsp;=&nbsp;21, <i>p</i>&nbsp;=&nbsp;0.017). Ownership showed no significant change (<i>t</i>&nbsp;=&nbsp;−0.345, <i>df</i>&nbsp;=&nbsp;21, <i>p</i>&nbsp;=&nbsp;0.734).</p></div>
@@ -510,6 +573,61 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--steel);f
 </footer>
 
 <script>
+
+(function(){
+var root=document.getElementById('explorer'); if(!root) return;
+var D=JSON.parse(document.getElementById('exdata').textContent);
+var svg=document.getElementById('exsvg'), tip=document.getElementById('extip'), rd=document.getElementById('exread');
+var NS='http://www.w3.org/2000/svg', st={m:'time',t:'single'};
+var CFG={time:{label:'Time per target (s)',unit:'s',max:12,step:2},err:{label:'Error distance (mm)',unit:'mm',max:8,step:2}};
+var X={kb:[150,300],ms:[460,610]}, Y0=330, Y1=40;
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function el(n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
+function stars(p){return p<0.01?'**':p<0.05?'*':'n.s.'}
+function draw(){
+  while(svg.childNodes.length>1) svg.removeChild(svg.lastChild);
+  var c=CFG[st.m], d=D[st.m+'_'+st.t], y=function(v){return Y0-(v/c.max)*(Y0-Y1)};
+  var dark=document.documentElement.getAttribute('data-theme')==='dark'||(!document.documentElement.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+  var col={kb:'#ED7D31',ms:dark?'#5FBF6A':'#1E6B24'};
+  for(var v=0;v<=c.max;v+=c.step){el('line',{x1:90,x2:700,y1:y(v),y2:y(v),'class':'grid'});el('text',{x:80,y:y(v)+4,'text-anchor':'end','font-size':13},v)}
+  var yl=el('text',{x:24,y:(Y0+Y1)/2,'text-anchor':'middle','font-size':14,transform:'rotate(-90 24 '+((Y0+Y1)/2)+')'},c.label);
+  var lab={kb:['On the shoulder','Detached (desk)'],ms:['Next to shoulder','Detached (desk)']}, gname={kb:'Keyboard (N=12)',ms:'MESSPa (N=13)'}, pre={kb:'S',ms:'N'};
+  ['kb','ms'].forEach(function(g,gi){
+    var a=d[g][0], b=d[g][1], x0=X[g][0], x1=X[g][1];
+    el('text',{x:x0,y:Y0+22,'text-anchor':'middle','font-size':13},lab[g][0]);
+    el('text',{x:x1,y:Y0+22,'text-anchor':'middle','font-size':13},lab[g][1]);
+    el('text',{x:(x0+x1)/2,y:Y0+48,'text-anchor':'middle','font-size':15,'font-weight':700,fill:col[g]},gname[g]);
+    a.forEach(function(v,i){
+      var id=pre[g]+(i+1), w=b[i], diff=(w-v);
+      var ln=el('line',{x1:x0,y1:y(v),x2:x1,y2:y(w),'class':'p',stroke:col[g]});
+      var hit=el('line',{x1:x0,y1:y(v),x2:x1,y2:y(w),'class':'hit',tabindex:0,'aria-label':id+': '+v+' to '+w+' '+c.unit});
+      var msg=id+': '+v.toFixed(1)+' → '+w.toFixed(1)+' '+c.unit+' ('+(diff>=0?'+':'')+diff.toFixed(1)+')';
+      function on(ev){ln.classList.add('on');tip.hidden=false;tip.textContent=msg;var r=svg.getBoundingClientRect(),s=r.width/760;tip.style.left=((x0+x1)/2*s)+'px';tip.style.top=(Math.min(y(v),y(w))*s)+'px';rd.textContent=(g==='kb'?'Keyboard ':'MESSPa ')+msg}
+      function off(){ln.classList.remove('on');tip.hidden=true}
+      hit.addEventListener('mouseenter',on);hit.addEventListener('mouseleave',off);hit.addEventListener('focus',on);hit.addEventListener('blur',off);
+      hit.addEventListener('touchstart',function(e){on(e)},{passive:true});
+    });
+    var ma=a.reduce(function(s,v){return s+v},0)/a.length, mb=b.reduce(function(s,v){return s+v},0)/b.length;
+    el('line',{x1:x0,y1:y(ma),x2:x1,y2:y(mb),'class':'mean',stroke:col[g]});
+    el('circle',{cx:x0,cy:y(ma),r:7,fill:col[g],stroke:css('--surface')||'#fff','stroke-width':2});
+    el('circle',{cx:x1,cy:y(mb),r:7,fill:col[g],stroke:css('--surface')||'#fff','stroke-width':2});
+    var top=Math.max.apply(null,a.concat(b));
+    el('text',{x:(x0+x1)/2,y:y(top)-12,'text-anchor':'middle','font-size':15,'font-weight':700},'+'+(mb-ma).toFixed(1)+' '+c.unit+'  '+stars(d.p[gi]));
+  });
+  rd.textContent='Thick line: group mean. Number: mean change after detaching, with the planned within-group test (Bonferroni-adjusted).';
+}
+root.querySelectorAll('.seg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var key=b.dataset.m?'m':'t'; st[key]=b.dataset[key];
+    b.parentNode.querySelectorAll('button').forEach(function(o){o.setAttribute('aria-checked',o===b?'true':'false')});
+    draw();
+  });
+});
+var th=document.getElementById('theme'); if(th) th.addEventListener('click',function(){setTimeout(draw,0)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+draw();
+})();
+
 document.getElementById('copy').addEventListener('click', function () {
   var b = this, t = document.getElementById('bibtex-entry').innerText;
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
