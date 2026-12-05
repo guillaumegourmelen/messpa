@@ -25,9 +25,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F2F4F5;--surface:#FFFFFF;--ink:#1D2733;--steel:#5B6B7A;--line:#D3D9DE;--cobalt:#2447D6;--cobalt-ink:#FFFFFF}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141B23;--surface:#1C252F;--ink:#E7ECF0;--steel:#9AA8B5;--line:#2E3A46;--cobalt:#7C97FF;--cobalt-ink:#0F1520}}
-:root[data-theme="dark"]{--paper:#141B23;--surface:#1C252F;--ink:#E7ECF0;--steel:#9AA8B5;--line:#2E3A46;--cobalt:#7C97FF;--cobalt-ink:#0F1520}
+:root{--note-bg:#E7ECFB;--paper:#F2F4F5;--surface:#FFFFFF;--ink:#1D2733;--steel:#5B6B7A;--line:#D3D9DE;--cobalt:#2447D6;--cobalt-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--note-bg:#222D47;--paper:#141B23;--surface:#1C252F;--ink:#E7ECF0;--steel:#9AA8B5;--line:#2E3A46;--cobalt:#7C97FF;--cobalt-ink:#0F1520}}
+:root[data-theme="dark"]{--note-bg:#222D47;--paper:#141B23;--surface:#1C252F;--ink:#E7ECF0;--steel:#9AA8B5;--line:#2E3A46;--cobalt:#7C97FF;--cobalt-ink:#0F1520}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 "Public Sans",system-ui,sans-serif}
@@ -94,7 +94,10 @@ video{display:block;width:100%;height:auto;background:#000}
 .strip img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
 .strip b{display:block;margin:.6rem 0 .15rem;font-weight:600}
 .strip span{display:block;color:var(--steel);font-size:.95rem;line-height:1.5}
-@media (max-width:600px){.strip{grid-template-columns:1fr;gap:1.5rem}.strip li{max-width:420px}}
+.strip.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:860px){.strip.four{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.strip,.strip.four{grid-template-columns:1fr;gap:1.5rem}.strip li{max-width:420px}}
+.note{margin-top:1.25rem;padding:.85rem 1.1rem;border-radius:8px;background:var(--note-bg);color:var(--ink);font-size:.95rem;line-height:1.55}
 .tldr{font-size:1.15rem;max-width:62ch;margin:1.5rem 0 0}
 .limits{margin:0;padding-left:1.2rem}
 .limits li{margin-bottom:.5rem}
@@ -182,6 +185,7 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--steel);f
     <p>Wearable robots such as supernumerary robotic limbs (SRLs) can augment human capability, but their effectiveness depends strongly on the operator's sense of embodiment, comprising the sense of agency (SoA) and the sense of ownership (SoO). When an SRL is detached from the body so that the operator can act in two places at once, both the sense of agency and task performance tend to degrade.</p>
     <p>This paper presents the Multi-modal Embodiment Stimulation Shoulder Pad (MESSPa), a wearable interface that combines one-to-one motion transfer with spatially distributed pneumatic (balloon) haptic feedback on the shoulder, with the goal of preserving the sense of agency across attached and detached states. We describe the system design, the control mapping, and a controlled experiment using a 2&nbsp;×&nbsp;2 mixed design that crosses the control interface between groups (MESSPa, <i>N</i>&nbsp;=&nbsp;13, vs. keyboard control, <i>N</i>&nbsp;=&nbsp;12 from our previous study) and attachment (on-shoulder/detached) within participants, under single- and dual-task loads.</p>
     <p>Compared with keyboard control in the detached condition, MESSPa significantly reduced task completion time and significantly improved the sense of agency in the detached state, while narrowing the performance gap between the attached and detached conditions. The sense of ownership did not change significantly. These results indicate that combining motion transfer with positional haptic feedback is an effective way to recover agency when a robotic limb is operated remotely.</p>
+    <p class="note"><strong>Note on the arm states.</strong> The abstract above is the published text. In the experiment, &ldquo;attached&rdquo; means two different placements: the keyboard group (previous study) had the arm mounted on the shoulder, while the MESSPa group had it on its own stand next to the shoulder, not attached to the body. Both groups then operated the arm detached on the desk. The pages below use these exact placements.</p>
   </div>
   </section>
 
@@ -239,14 +243,15 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--steel);f
     <figcaption>Frames from two short clips of the modular arm, on the shoulder and on the desk.</figcaption>
   </figure>
 
-  <h4 class="spaced">Attached and detached in the experiment</h4>
+  <h4 class="spaced">Arm states in the experiment</h4>
   <figure class="fig">
-    <ol class="strip">
-      <li><img src="static/figures/worn-1.jpg" alt="Front view of a participant (face pixelated) wearing the harness, with the white robot arm standing on a mount on their right shoulder and the task sheet on a stand beside it" width="480" height="600" loading="lazy" decoding="async"><b>On the shoulder, front view</b><span>The arm stands on a mount on the shoulder of the harness, with the task sheet on a stand beside it.</span></li>
-      <li><img src="static/figures/worn-2.jpg" alt="View from above and behind: the arm on the participant's shoulder (face pixelated) points its laser at the task sheet, with a webcam in front of the sheet" width="480" height="600" loading="lazy" decoding="async"><b>On the shoulder, from above</b><span>The arm aims its laser at the task sheet, and the external camera in front of the sheet tracks the dot.</span></li>
-      <li><img src="static/figures/worn-3.jpg" alt="The arm standing on the desk in front of a seated participant (face blurred) who still wears the harness, its shoulder mount now empty" width="480" height="600" loading="lazy" decoding="async"><b>Detached</b><span>The arm is on the desk. The participant still wears the harness, but its shoulder mount is empty.</span></li>
+    <ol class="strip four">
+      <li><img src="static/figures/keyboard-on-shoulder.jpg" alt="Keyboard group (previous study): the white robot arm mounted on the shoulder harness of a seated participant (face pixelated), aiming at the task sheet" width="480" height="600" loading="lazy" decoding="async"><b>Keyboard group: on the shoulder</b><span>Previous study: the arm is mounted on the shoulder harness (crop of the setup figure).</span></li>
+      <li><img src="static/figures/nexttoshoulder-front.jpg" alt="Front view of a participant (face pixelated) wearing the harness, with the white robot arm on its own stand right beside their shoulder and the task sheet on a stand beside it" width="480" height="600" loading="lazy" decoding="async"><b>MESSPa group: next to the shoulder</b><span>The arm stands on its own stand beside the shoulder. It is not attached to the body.</span></li>
+      <li><img src="static/figures/nexttoshoulder-above.jpg" alt="View from above and behind: the arm beside the participant's shoulder (face pixelated) points its laser at the task sheet, with a webcam in front of the sheet" width="480" height="600" loading="lazy" decoding="async"><b>Next to the shoulder, from above</b><span>The arm aims its laser at the task sheet, and the external camera in front of the sheet tracks the dot.</span></li>
+      <li><img src="static/figures/detached-desk.jpg" alt="The arm standing on the desk in front of a seated participant (face blurred) who wears the harness, its shoulder mount empty" width="480" height="600" loading="lazy" decoding="async"><b>Both groups: detached</b><span>The arm is on the desk, away from the body. The participant still wears the harness, with its shoulder mount empty.</span></li>
     </ol>
-    <figcaption>Frames from the MESSPa experiment videos (faces pixelated or blurred). The full setup is shown in the <a href="#setup">experimental design</a>.</figcaption>
+    <figcaption>The keyboard group compared the arm on the shoulder with the arm on the desk; the MESSPa group compared the arm next to the shoulder with the arm on the desk. Frames from the experiment videos and the setup figure (faces pixelated or blurred). The full setup is shown in the <a href="#setup">experimental design</a>.</figcaption>
   </figure>
   </section>
 
@@ -307,7 +312,7 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--steel);f
   <div class="part-head">
     <span class="part-num">Part 2</span>
     <h2 id="results-h">Results</h2>
-    <p class="part-lead">MESSPa (<i>N</i>&nbsp;=&nbsp;13) against keyboard control (<i>N</i>&nbsp;=&nbsp;12, from our previous study), on-shoulder and detached, under a single and a dual task.</p>
+    <p class="part-lead">MESSPa (<i>N</i>&nbsp;=&nbsp;13) against keyboard control (<i>N</i>&nbsp;=&nbsp;12, from our previous study), each before and after detaching the arm, under a single and a dual task. Keyboard: arm on the shoulder, then on the desk. MESSPa: arm next to the shoulder, then on the desk.</p>
   </div>
 
   <section class="sub" id="summary">
@@ -318,21 +323,21 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--steel);f
     <div class="stat"><b><i>p</i>&nbsp;=&nbsp;0.017</b><span>sense of agency higher with MESSPa in the detached condition</span></div>
   </div>
   <div class="prose after">
-    <p>With the arm detached, MESSPa was significantly faster than keyboard control in both the single and the dual task, and it narrowed, but did not fully close, the gap to on-shoulder operation. The sense of agency improved significantly; the sense of ownership did not change. In the single task, accuracy was lower with MESSPa in the detached condition; in the dual task the difference was not significant.</p>
+    <p>With the arm detached, MESSPa was significantly faster than keyboard control in both the single and the dual task, and detaching cost it much less time (0.6&nbsp;s vs. 2.1&nbsp;s per target), although the cost did not fully disappear. The sense of agency improved significantly; the sense of ownership did not change. In the single task, accuracy was lower with MESSPa in the detached condition; in the dual task the difference was not significant.</p>
   </div>
   </section>
 
   <section class="sub" id="time">
   <h3>Task completion time</h3>
-  <figure class="fig mid"><div class="ph auto"><img src="static/figures/completion-time.png" alt="Box plots of time to finish each target, in seconds, for on-shoulder (blue) and detached (red) operation, without and with MESSPa, in two panels: single task and dual task. Both MESSPa boxes sit around 2 to 4 seconds, below the keyboard boxes; brackets are marked with asterisks except on-shoulder versus detached with MESSPa in the dual task, marked n.s." width="1600" height="1115" loading="lazy" decoding="async"></div><figcaption>Task completion time across the four wearing conditions, for the single and dual task, with the baseline from the previous experiment. Brackets mark the three planned comparisons: ** <i>p</i>&nbsp;&lt;&nbsp;0.01, * <i>p</i>&nbsp;&lt;&nbsp;0.05 (Bonferroni-adjusted), n.s. not significant.</figcaption></figure>
+  <figure class="fig mid"><div class="ph auto"><img src="static/figures/completion-time-slopes.png" alt="Slope charts of time per target, single task and dual task. Keyboard (orange) rises from about 4.5 s on the shoulder to about 6.5 s on the desk (+2.1 s and +1.8 s); MESSPa (green) rises from about 2.5 s next to the shoulder to about 3 s on the desk (+0.6 s and +0.3 s, n.s. in the dual task). A bracket marks detached keyboard vs. detached MESSPa, p &lt; .001 in both tasks" width="1600" height="684" loading="lazy" decoding="async"></div><figcaption>Time per target before and after detaching. Keyboard: arm on the shoulder, then on the desk; MESSPa: arm next to the shoulder, then on the desk. Thin lines: participants; thick lines: group means; the number above each group is the mean detachment cost. Stars and the bracket mark the three planned comparisons: ** <i>p</i>&nbsp;&lt;&nbsp;0.01, * <i>p</i>&nbsp;&lt;&nbsp;0.05 (Bonferroni-adjusted), n.s. not significant.</figcaption></figure>
   <section class="tablewrap" tabindex="0" aria-label="Completion-time comparisons table">
     <table>
       <caption>Planned comparisons for task completion time (Bonferroni-adjusted <i>p</i>-values).</caption>
       <thead><tr><th scope="col">Comparison</th><th scope="col">Single task</th><th scope="col">Dual task</th></tr></thead>
       <tbody>
-        <tr><th scope="row">On-shoulder vs. detached, without MESSPa</th><td class="n">On-shoulder faster: <i>t</i>(11)&nbsp;=&nbsp;−6.888, <i>p</i>&nbsp;&lt;&nbsp;0.001</td><td class="n">On-shoulder faster: <i>Z</i>&nbsp;=&nbsp;−2.845, <i>p</i>&nbsp;=&nbsp;0.013</td></tr>
-        <tr><th scope="row">On-shoulder vs. detached, with MESSPa</th><td class="n">On-shoulder faster: <i>t</i>(12)&nbsp;=&nbsp;−4.012, <i>p</i>&nbsp;=&nbsp;0.005</td><td class="n">Not significant: <i>Z</i>&nbsp;=&nbsp;−2.205, <i>p</i>&nbsp;=&nbsp;0.082</td></tr>
-        <tr><th scope="row">Detached: with vs. without MESSPa</th><td class="n">MESSPa faster: Welch <i>t</i>(15.7)&nbsp;=&nbsp;8.365, <i>p</i>&nbsp;&lt;&nbsp;0.001</td><td class="n">MESSPa faster: <i>U</i>&nbsp;=&nbsp;0, <i>p</i>&nbsp;&lt;&nbsp;0.001</td></tr>
+        <tr><th scope="row">Keyboard: on the shoulder vs. detached</th><td class="n">On the shoulder faster: <i>t</i>(11)&nbsp;=&nbsp;−6.888, <i>p</i>&nbsp;&lt;&nbsp;0.001</td><td class="n">On the shoulder faster: <i>Z</i>&nbsp;=&nbsp;−2.845, <i>p</i>&nbsp;=&nbsp;0.013</td></tr>
+        <tr><th scope="row">MESSPa: next to the shoulder vs. detached</th><td class="n">Next to the shoulder faster: <i>t</i>(12)&nbsp;=&nbsp;−4.012, <i>p</i>&nbsp;=&nbsp;0.005</td><td class="n">Not significant: <i>Z</i>&nbsp;=&nbsp;−2.205, <i>p</i>&nbsp;=&nbsp;0.082</td></tr>
+        <tr><th scope="row">Detached: MESSPa vs. keyboard</th><td class="n">MESSPa faster: Welch <i>t</i>(15.7)&nbsp;=&nbsp;8.365, <i>p</i>&nbsp;&lt;&nbsp;0.001</td><td class="n">MESSPa faster: <i>U</i>&nbsp;=&nbsp;0, <i>p</i>&nbsp;&lt;&nbsp;0.001</td></tr>
       </tbody>
     </table>
   </section>
@@ -340,15 +345,15 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--steel);f
 
   <section class="sub" id="accuracy">
   <h3>Accuracy (error distance)</h3>
-  <figure class="fig mid"><div class="ph auto"><img src="static/figures/accuracy.png" alt="Box plots of error distance in millimetres for on-shoulder (blue) and detached (red) operation, without and with MESSPa, in single-task and dual-task panels. Most values lie between 2 and 7 millimetres; the detached with-MESSPa box is highest in the single task" width="1600" height="1115" loading="lazy" decoding="async"></div><figcaption>Error distance (mm) across the four wearing conditions, for the single and dual task. Brackets mark the three planned comparisons: ** <i>p</i>&nbsp;&lt;&nbsp;0.01, * <i>p</i>&nbsp;&lt;&nbsp;0.05 (Bonferroni-adjusted), n.s. not significant.</figcaption></figure>
+  <figure class="fig mid"><div class="ph auto"><img src="static/figures/accuracy-slopes.png" alt="Slope charts of error distance in millimetres, single and dual task. Keyboard (orange) rises by 0.6 mm from the shoulder to the desk in both tasks; MESSPa (green) rises by 1.3 mm (single) and 0.9 mm (dual, n.s.) from next to the shoulder to the desk; most values lie between 2 and 7 mm" width="1600" height="747" loading="lazy" decoding="async"></div><figcaption>Error distance (mm) before and after detaching, in the same format as the completion-time chart (keyboard: on the shoulder, then the desk; MESSPa: next to the shoulder, then the desk). Stars mark the planned within-group comparisons: ** <i>p</i>&nbsp;&lt;&nbsp;0.01, * <i>p</i>&nbsp;&lt;&nbsp;0.05 (Bonferroni-adjusted), n.s. not significant.</figcaption></figure>
   <section class="tablewrap" tabindex="0" aria-label="Accuracy comparisons table">
     <table>
       <caption>Planned comparisons for error distance (Bonferroni-adjusted <i>p</i>-values).</caption>
       <thead><tr><th scope="col">Comparison</th><th scope="col">Single task</th><th scope="col">Dual task</th></tr></thead>
       <tbody>
-        <tr><th scope="row">On-shoulder vs. detached, without MESSPa</th><td class="n">On-shoulder more accurate: <i>t</i>(11)&nbsp;=&nbsp;−4.439, <i>p</i>&nbsp;=&nbsp;0.003</td><td class="n">On-shoulder more accurate: <i>Z</i>&nbsp;=&nbsp;−2.630, <i>p</i>&nbsp;=&nbsp;0.026</td></tr>
-        <tr><th scope="row">On-shoulder vs. detached, with MESSPa</th><td class="n">On-shoulder more accurate: <i>t</i>(12)&nbsp;=&nbsp;−5.487, <i>p</i>&nbsp;&lt;&nbsp;0.001</td><td class="n">Not significant: <i>Z</i>&nbsp;=&nbsp;−2.271, <i>p</i>&nbsp;=&nbsp;0.069</td></tr>
-        <tr><th scope="row">Detached: with vs. without MESSPa</th><td class="n">Without MESSPa more accurate: Welch <i>t</i>(23.0)&nbsp;=&nbsp;−2.925, <i>p</i>&nbsp;=&nbsp;0.023</td><td class="n">Not significant: <i>U</i>&nbsp;=&nbsp;41, <i>p</i>&nbsp;=&nbsp;0.140</td></tr>
+        <tr><th scope="row">Keyboard: on the shoulder vs. detached</th><td class="n">On the shoulder more accurate: <i>t</i>(11)&nbsp;=&nbsp;−4.439, <i>p</i>&nbsp;=&nbsp;0.003</td><td class="n">On the shoulder more accurate: <i>Z</i>&nbsp;=&nbsp;−2.630, <i>p</i>&nbsp;=&nbsp;0.026</td></tr>
+        <tr><th scope="row">MESSPa: next to the shoulder vs. detached</th><td class="n">Next to the shoulder more accurate: <i>t</i>(12)&nbsp;=&nbsp;−5.487, <i>p</i>&nbsp;&lt;&nbsp;0.001</td><td class="n">Not significant: <i>Z</i>&nbsp;=&nbsp;−2.271, <i>p</i>&nbsp;=&nbsp;0.069</td></tr>
+        <tr><th scope="row">Detached: MESSPa vs. keyboard</th><td class="n">Keyboard more accurate: Welch <i>t</i>(23.0)&nbsp;=&nbsp;−2.925, <i>p</i>&nbsp;=&nbsp;0.023</td><td class="n">Not significant: <i>U</i>&nbsp;=&nbsp;41, <i>p</i>&nbsp;=&nbsp;0.140</td></tr>
       </tbody>
     </table>
   </section>
@@ -360,7 +365,7 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--steel);f
   <section class="sub" id="embodiment">
   <h3>Sense of agency and ownership</h3>
   <div class="prose"><p>In the detached condition, agency improved significantly with MESSPa (<i>t</i>&nbsp;=&nbsp;2.582, <i>df</i>&nbsp;=&nbsp;21, <i>p</i>&nbsp;=&nbsp;0.017). Ownership showed no significant change (<i>t</i>&nbsp;=&nbsp;−0.345, <i>df</i>&nbsp;=&nbsp;21, <i>p</i>&nbsp;=&nbsp;0.734).</p></div>
-  <figure class="fig mid"><div class="ph auto"><img src="static/figures/embodiment.png" alt="Two box-plot panels comparing without MESSPa (orange) and with MESSPa (green): agency score, higher with MESSPa and marked with an asterisk, and ownership score, similar in both groups and marked n.s." width="1600" height="1004" loading="lazy" decoding="async"></div><figcaption>Sense of agency and sense of ownership in the detached condition, with and without MESSPa. Agency improves significantly with MESSPa (<i>p</i>&nbsp;=&nbsp;0.017); ownership is unchanged.</figcaption></figure>
+  <figure class="fig mid"><div class="ph auto"><img src="static/figures/embodiment-detached.png" alt="Two box-plot panels for the detached stage, keyboard (orange, N = 10) and MESSPa (green, N = 13): agency, mean 9.1 vs. 12.6, marked with an asterisk (p = 0.017); ownership, mean 7.8 vs. 7.3, marked n.s. (p = 0.734)" width="1600" height="914" loading="lazy" decoding="async"></div><figcaption>Sense of agency and sense of ownership after the detached stage, keyboard vs. MESSPa (questionnaire scores of 10 of the 12 keyboard participants were available). Agency is higher with MESSPa (mean 12.6 vs. 9.1, <i>p</i>&nbsp;=&nbsp;0.017); ownership does not differ (<i>p</i>&nbsp;=&nbsp;0.734).</figcaption></figure>
   <div class="prose after">
     <p>Completion time improved alongside agency while ownership was unchanged, suggesting that securing agency is sufficient to recover most of the detachment penalty. This link is correlational, and ownership may still matter for longer or finer tasks. Building ownership likely requires repeated or prolonged exposure, which motivates the long-term study planned as future work.</p>
   </div>
@@ -371,7 +376,7 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--steel);f
   <div class="prose">
     <ul class="limits">
       <li>The samples were modest (<i>N</i>&nbsp;=&nbsp;13 with MESSPa, <i>N</i>&nbsp;=&nbsp;12 with the keyboard) and skewed toward male participants, and the task may be too easy to reveal accuracy differences.</li>
-      <li>Attachment was confounded with viewing geometry: detaching the arm also changes the viewing distance and angle.</li>
+      <li>The arm state before detaching differed between groups: on the shoulder for the keyboard group, next to the shoulder (not attached) for the MESSPa group. Detaching also changes the viewing distance and angle.</li>
       <li>The interface was compared between groups, and the keyboard data come from our previous study, so differences between groups and sessions cannot be excluded.</li>
       <li>Because MESSPa was compared with keyboard control, the separate contributions of motion transfer and of haptic feedback cannot be isolated.</li>
       <li>A single feedback encoding (quadrant-based inflation) was evaluated; richer spatial or intensity encodings remain to be explored.</li>
@@ -433,7 +438,7 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--steel);f
   <section class="sub feature" id="study">
   <h3>Experimental design</h3>
   <div class="prose">
-    <p>A 2&nbsp;×&nbsp;2 mixed design crossed <em>interface</em> (with MESSPa vs. keyboard control), varied between groups, with <em>attachment</em> (on-shoulder vs. detached), varied within participants. Each combination was performed under a single task and a dual task. In the MESSPa group, the order of the attachment conditions and of the single and dual tasks was counterbalanced; the keyboard group followed the procedure of our previous study.</p>
+    <p>A 2&nbsp;×&nbsp;2 mixed design crossed <em>interface</em> (with MESSPa vs. keyboard control), varied between groups, with <em>arm state</em> (near the body vs. detached), varied within participants. Near the body meant the arm mounted on the shoulder in the keyboard group and the arm on its own stand next to the shoulder, not attached, in the MESSPa group; detached meant the arm on the desk in both groups. Each combination was performed under a single task and a dual task. In the MESSPa group, the order of the two arm states and of the single and dual tasks was counterbalanced; the keyboard group followed the procedure of our previous study.</p>
     <p><strong>Participants.</strong> MESSPa group: 13 volunteers (12 male, 1 female; age 21–30 years, <i>M</i>&nbsp;=&nbsp;24.7, <i>SD</i>&nbsp;=&nbsp;2.59). Keyboard group: the 12 participants of our previous study (11 male, 1 female; age 21–30 years, <i>M</i>&nbsp;=&nbsp;24.3, <i>SD</i>&nbsp;=&nbsp;2.34).</p>
   </div>
   <figure class="fig" id="setup"><div class="ph auto"><img src="static/figures/setup.jpg" alt="(a) Two photos of a participant at a desk with the robot arm: mounted on a shoulder harness, labelled On Shoulder, and standing on the desk, labelled Detachment, with the task sheet and robot arm labelled. (b) The Unity task screen with nine red circles, one green main-task target and a blue sub-task circle" width="1703" height="439" loading="lazy" decoding="async"></div><figcaption>(a) Experimental setup, showing the on-shoulder (attached) and detached conditions without MESSPa. (b) The Unity task screen, with the timer, the main laser-pointing target (green circle), and the sub-task colour indicator.</figcaption></figure>
@@ -447,8 +452,8 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--steel);f
   <h4 class="spaced">Procedure</h4>
   <dl class="states">
     <dt>Practice</dt><dd>At least three minutes each of the single and dual task, in the detached configuration, to learn the mapping.</dd>
-    <dt>Attached</dt><dd>Tasks with the arm on the shoulder, then the embodiment questionnaire.</dd>
-    <dt>Detached</dt><dd>The experimenter places the arm at a remote position, confirming the task area is still clearly visible; tasks and questionnaire are repeated.</dd>
+    <dt>Next to the shoulder</dt><dd>Tasks with the arm on its stand beside the shoulder, not attached (keyboard group: arm mounted on the shoulder), then the embodiment questionnaire.</dd>
+    <dt>Detached</dt><dd>The experimenter places the arm on the desk, away from the body, confirming the task area is still clearly visible; tasks and questionnaire are repeated.</dd>
   </dl>
   </section>
 
@@ -474,7 +479,7 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--steel);f
     </table>
   </section>
   <div class="prose after">
-    <p>Normality was checked with the Shapiro–Wilk test. Three planned comparisons were tested: on-shoulder vs. detached within each group (paired tests) and detached with vs. without MESSPa between groups (unpaired tests). Single-task measures used paired <i>t</i>-tests and Welch's <i>t</i>-test; dual-task measures used Wilcoxon signed-rank and Mann–Whitney <i>U</i> tests. <i>p</i>-values are Bonferroni-adjusted (three comparisons) and evaluated against α&nbsp;=&nbsp;0.05. The detached-condition embodiment comparison used an independent-samples <i>t</i>-test. Analyses were performed in Python with SciPy&nbsp;1.18.</p>
+    <p>Normality was checked with the Shapiro–Wilk test. Three planned comparisons were tested: near the body vs. detached within each group (paired tests; on the shoulder for the keyboard group, next to the shoulder for the MESSPa group) and detached MESSPa vs. detached keyboard between groups (unpaired tests). Single-task measures used paired <i>t</i>-tests and Welch's <i>t</i>-test; dual-task measures used Wilcoxon signed-rank and Mann–Whitney <i>U</i> tests. <i>p</i>-values are Bonferroni-adjusted (three comparisons) and evaluated against α&nbsp;=&nbsp;0.05. The detached-condition embodiment comparison used an independent-samples <i>t</i>-test. Analyses were performed in Python with SciPy&nbsp;1.18.</p>
   </div>
   </section>
 </div>
